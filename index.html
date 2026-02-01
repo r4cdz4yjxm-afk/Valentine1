@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  width: 360px;
+  position: relative;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 40px; /* space from buttons */
+  font-size: 22px;
+}
+
+.button-row {
+  display: flex;
+  justify-content: space-around; /* equidistant buttons */
+  position: relative;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.25s ease;
+  position: relative;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #e0e0e0;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💖</h1>
+  <div class="button-row">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const container = document.querySelector(".container");
+
+let canMove = true;
+
+// YES hover grow
+yesBtn.addEventListener("mouseenter", () => {
+  yesBtn.style.transform = "scale(1.25)";
+});
+yesBtn.addEventListener("mouseleave", () => {
+  yesBtn.style.transform = "scale(1)";
+});
+
+// Dodge logic for NO button
+container.addEventListener("mousemove", (e) => {
+  if (!canMove) return;
+
+  const rect = noBtn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  const distance = Math.hypot(e.clientX - cx, e.clientY - cy);
+
+  if (distance < 100) { // trigger dodge
+    dodge();
+  }
+});
+
+function dodge() {
+  canMove = false;
+
+  const btnW = noBtn.offsetWidth;
+  const btnH = noBtn.offsetHeight;
+  const contRect = container.getBoundingClientRect();
+  const padding = 10;
+
+  // Keep within container bounds
+  const maxX = contRect.width - btnW - padding;
+  const maxY = contRect.height - btnH - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  setTimeout(() => canMove = true, 250);
+}
+
+// YES click message
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="
+      height:100%;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#ff758c,#ff7eb3);
+      font-family:'Poppins',sans-serif;
+      text-align:center;
+      padding:20px;">
+      <div style="
+        background:white;
+        padding:40px;
+        border-radius:30px;
+        box-shadow:0 20px 40px rgba(0,0,0,0.25);
+        max-width:420px;">
+        <h1 style="color:#ff4d6d;">YAY 🥰💖</h1>
+        <p style="font-size:18px;color:#444;">
+          You’ll always be my Valentine,<br>
+          in this life and the next ❤️
+        </p>
+      </div>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
